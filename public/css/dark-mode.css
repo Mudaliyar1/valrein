@@ -1,0 +1,242 @@
+/* Dark Mode Styles */
+
+/* Prevent theme flicker during page load */
+.theme-preload,
+.theme-preload * {
+  transition: none !important;
+}
+
+html.dark-theme {
+  background-color: #121212;
+}
+
+:root {
+  --dark-bg: #121212;
+  --dark-surface: #1e1e1e;
+  --dark-card: #2d2d2d;
+  --dark-border: #444;
+  --dark-text: #e0e0e0;
+  --dark-text-secondary: #aaa;
+  --dark-glass-bg: rgba(45, 45, 45, 0.7);
+  --dark-glass-border: rgba(80, 80, 80, 0.3);
+}
+
+body.dark-mode {
+  background-color: var(--dark-bg);
+  color: var(--dark-text);
+}
+
+/* Navbar */
+body.dark-mode .navbar {
+  background: rgba(30, 30, 30, 0.8);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--dark-border);
+}
+
+body.dark-mode .navbar-brand,
+body.dark-mode .nav-link {
+  color: var(--dark-text);
+}
+
+body.dark-mode .navbar-toggler {
+  color: var(--dark-text);
+  border-color: var(--dark-border);
+}
+
+/* Cards */
+body.dark-mode .card {
+  background-color: var(--dark-card);
+  border-color: var(--dark-border);
+  color: var(--dark-text);
+}
+
+body.dark-mode .card-header,
+body.dark-mode .card-footer {
+  background-color: rgba(0, 0, 0, 0.2);
+  border-color: var(--dark-border);
+}
+
+/* Glass Effect Cards */
+body.dark-mode .card-glass {
+  background: var(--dark-glass-bg);
+  border: 1px solid var(--dark-glass-border);
+  color: var(--dark-text);
+}
+
+/* Forms */
+body.dark-mode .form-control,
+body.dark-mode .form-select {
+  background-color: var(--dark-surface);
+  border-color: var(--dark-border);
+  color: var(--dark-text);
+}
+
+body.dark-mode .form-control:focus,
+body.dark-mode .form-select:focus {
+  background-color: var(--dark-surface);
+  color: var(--dark-text);
+  border-color: var(--primary-color);
+}
+
+body.dark-mode .form-control::placeholder {
+  color: var(--dark-text-secondary);
+}
+
+/* Tables */
+body.dark-mode .table {
+  color: var(--dark-text);
+}
+
+body.dark-mode .table-hover tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+body.dark-mode .table td,
+body.dark-mode .table th {
+  border-color: var(--dark-border);
+}
+
+/* Modals */
+body.dark-mode .modal-content {
+  background-color: var(--dark-card);
+  border-color: var(--dark-border);
+}
+
+body.dark-mode .modal-header,
+body.dark-mode .modal-footer {
+  border-color: var(--dark-border);
+}
+
+/* Dropdowns */
+body.dark-mode .dropdown-menu {
+  background-color: var(--dark-card);
+  border-color: var(--dark-border);
+}
+
+body.dark-mode .dropdown-item {
+  color: var(--dark-text);
+}
+
+body.dark-mode .dropdown-item:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* List Groups */
+body.dark-mode .list-group-item {
+  background-color: var(--dark-card);
+  border-color: var(--dark-border);
+  color: var(--dark-text);
+}
+
+body.dark-mode .list-group-item.active {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+/* Alerts */
+body.dark-mode .alert {
+  border-color: var(--dark-border);
+}
+
+/* Footer */
+body.dark-mode footer {
+  background: linear-gradient(135deg, #121212, #1a1a1a);
+}
+
+body.dark-mode footer a {
+  color: var(--dark-text-secondary);
+}
+
+/* Admin Sidebar */
+body.dark-mode .sidebar {
+  background: linear-gradient(180deg, #121212, #1a1a1a);
+}
+
+/* Scrollbar */
+body.dark-mode::-webkit-scrollbar-track {
+  background: var(--dark-surface);
+}
+
+body.dark-mode::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--primary-color), var(--secondary-color));
+}
+
+/* Text colors */
+body.dark-mode .text-muted {
+  color: var(--dark-text-secondary) !important;
+}
+
+/* Product cards */
+body.dark-mode .product-card {
+  background-color: var(--dark-card);
+}
+
+/* Theme toggle button */
+.theme-toggle {
+  cursor: pointer;
+  padding: 8px 10px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  line-height: 1.5;
+  background: transparent;
+  border: none;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.theme-toggle i {
+  transition: all 0.3s ease;
+}
+
+body.dark-mode .theme-toggle .fa-sun {
+  display: inline-block;
+}
+
+body.dark-mode .theme-toggle .fa-moon {
+  display: none;
+}
+
+.theme-toggle .fa-sun {
+  display: none;
+  color: #ffc107;
+}
+
+.theme-toggle .fa-moon {
+  display: inline-block;
+  color: #6c757d;
+}
+
+/* Admin Dashboard Dark Mode */
+html.admin-dark-theme {
+  background-color: #121212;
+}
+
+body.dark-mode .admin-card,
+.admin-card.dark-theme {
+  background-color: var(--dark-surface);
+  border-color: var(--dark-border);
+}
+
+body.dark-mode .admin-header,
+.admin-header.dark-theme {
+  background-color: var(--dark-surface);
+  border-color: var(--dark-border);
+}
+
+body.dark-mode .sidebar,
+.sidebar.dark-theme {
+  background-color: var(--dark-surface);
+  border-color: var(--dark-border);
+}
+
+/* Prevent theme flicker in admin pages */
+html.admin-dark-theme .admin-content,
+html.admin-dark-theme .sidebar-container,
+html.admin-dark-theme .admin-card,
+html.admin-dark-theme .sidebar,
+html.admin-dark-theme .admin-header {
+  transition: none !important;
+}

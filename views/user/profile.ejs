@@ -1,0 +1,244 @@
+<%- include('../partials/header') %>
+
+<div class="container my-5">
+  <div class="row">
+    <div class="col-md-3">
+      <div class="card card-glass mb-4">
+        <div class="card-body">
+          <div class="text-center mb-3">
+            <i class="fas fa-user-circle fa-5x text-primary"></i>
+          </div>
+          <h5 class="text-center mb-3"><%= user.name %></h5>
+          <div class="list-group">
+            <a href="/profile" class="list-group-item list-group-item-action active">
+              <i class="fas fa-user me-2"></i> My Profile
+            </a>
+            <a href="/orders" class="list-group-item list-group-item-action">
+              <i class="fas fa-shopping-bag me-2"></i> My Orders
+            </a>
+            <a href="/wishlist" class="list-group-item list-group-item-action">
+              <i class="fas fa-heart me-2"></i> My Wishlist
+            </a>
+            <a href="/cart" class="list-group-item list-group-item-action">
+              <i class="fas fa-shopping-cart me-2"></i> My Cart
+            </a>
+            <% if (user.role === 'admin') { %>
+              <a href="/admin/dashboard" class="list-group-item list-group-item-action">
+                <i class="fas fa-tachometer-alt me-2"></i> Admin Dashboard
+              </a>
+            <% } %>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-9">
+      <div class="card card-glass mb-4">
+        <div class="card-header bg-gradient-primary text-white">
+          <h5 class="mb-0">Personal Information</h5>
+        </div>
+        <div class="card-body">
+          <form action="/profile" method="POST">
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label for="name" class="form-label">Full Name</label>
+                <input type="text" class="form-control" id="name" name="name" value="<%= user.name %>" required>
+              </div>
+              <div class="col-md-6">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" class="form-control" id="email" name="email" value="<%= user.email %>" required>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label for="phone" class="form-label">Phone Number</label>
+              <input type="tel" class="form-control" id="phone" name="phone" value="<%= user.phone || '' %>">
+            </div>
+            <div class="row mb-3">
+              <div class="col-md-12">
+                <label for="street" class="form-label">Street Address</label>
+                <input type="text" class="form-control" id="street" name="street" value="<%= user.address ? user.address.street : '' %>">
+              </div>
+            </div>
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label for="city" class="form-label">City</label>
+                <input type="text" class="form-control" id="city" name="city" value="<%= user.address ? user.address.city : '' %>">
+              </div>
+              <div class="col-md-6">
+                <label for="state" class="form-label">State</label>
+                <input type="text" class="form-control" id="state" name="state" value="<%= user.address ? user.address.state : '' %>">
+              </div>
+            </div>
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label for="postalCode" class="form-label">Postal Code</label>
+                <input type="text" class="form-control" id="postalCode" name="postalCode" value="<%= user.address ? user.address.postalCode : '' %>">
+              </div>
+              <div class="col-md-6">
+                <label for="country" class="form-label">Country</label>
+                <input type="text" class="form-control" id="country" name="country" value="<%= user.address ? user.address.country : '' %>">
+              </div>
+            </div>
+            <div class="d-grid">
+              <button type="submit" class="btn btn-gradient">Update Profile</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="card card-glass mb-4">
+        <div class="card-header bg-gradient-primary text-white">
+          <h5 class="mb-0">Change Password</h5>
+        </div>
+        <div class="card-body">
+          <form action="/change-password" method="POST" class="password-validation">
+            <div class="mb-3">
+              <label for="currentPassword" class="form-label">Current Password</label>
+              <div class="input-group">
+                <input type="password" class="form-control" id="currentPassword" name="currentPassword" required>
+                <button class="btn btn-outline-secondary toggle-password" type="button" data-target="currentPassword">
+                  <i class="fas fa-eye"></i>
+                </button>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label for="newPassword" class="form-label">New Password</label>
+              <div class="input-group">
+                <input type="password" class="form-control" id="newPassword" name="newPassword" required>
+                <button class="btn btn-outline-secondary toggle-password" type="button" data-target="newPassword">
+                  <i class="fas fa-eye"></i>
+                </button>
+              </div>
+              <small class="text-muted">Password must meet all requirements below</small>
+              <!-- Password validation container will be inserted here by JavaScript -->
+            </div>
+            <div class="mb-3">
+              <label for="confirmPassword" class="form-label">Confirm New Password</label>
+              <div class="input-group">
+                <input type="password" class="form-control" id="confirmPassword" name="confirmPassword" required>
+                <button class="btn btn-outline-secondary toggle-password" type="button" data-target="confirmPassword">
+                  <i class="fas fa-eye"></i>
+                </button>
+              </div>
+            </div>
+            <div class="d-grid">
+              <button type="submit" class="btn btn-gradient">Change Password</button>
+            </div>
+
+            <script>
+              document.addEventListener('DOMContentLoaded', function() {
+                // Password visibility toggle for change password form
+                const toggleButtons = document.querySelectorAll('.toggle-password');
+                toggleButtons.forEach(button => {
+                  button.addEventListener('click', function() {
+                    const targetId = this.getAttribute('data-target');
+                    const passwordInput = document.getElementById(targetId);
+                    const icon = this.querySelector('i');
+
+                    if (passwordInput.type === 'password') {
+                      passwordInput.type = 'text';
+                      icon.classList.remove('fa-eye');
+                      icon.classList.add('fa-eye-slash');
+                    } else {
+                      passwordInput.type = 'password';
+                      icon.classList.remove('fa-eye-slash');
+                      icon.classList.add('fa-eye');
+                    }
+                  });
+                });
+              });
+            </script>
+          </form>
+        </div>
+      </div>
+
+      <!-- Delete Account Section -->
+      <div class="card card-glass">
+        <div class="card-header bg-danger text-white">
+          <h5 class="mb-0"><i class="fas fa-exclamation-triangle me-2"></i> Delete Account</h5>
+        </div>
+        <div class="card-body">
+          <div class="alert alert-warning">
+            <p><strong>Warning:</strong> Deleting your account is permanent and cannot be undone. All your data, including order history, wishlist, and personal information will be permanently removed.</p>
+          </div>
+
+          <button type="button" class="btn btn-outline-danger mb-3" id="showDeleteConfirmation">
+            <i class="fas fa-user-times me-2"></i> I want to delete my account
+          </button>
+
+          <div id="deleteConfirmation" style="display: none;">
+            <hr>
+            <form action="/delete-account" method="POST" id="deleteAccountForm">
+              <div class="mb-3">
+                <label for="confirmUsername" class="form-label">To confirm deletion, please enter your username: <strong><%= user.name %></strong></label>
+                <input type="text" class="form-control" id="confirmUsername" name="confirmUsername" required>
+                <div class="form-text text-muted">This field is case-sensitive. Please enter your username exactly as shown above.</div>
+              </div>
+
+              <div class="mb-3">
+                <label for="deleteReason" class="form-label">Please tell us why you're leaving (optional):</label>
+                <select class="form-select" id="deleteReason" name="deleteReason">
+                  <option value="">-- Select a reason --</option>
+                  <option value="privacy">Privacy concerns</option>
+                  <option value="experience">Bad experience</option>
+                  <option value="unused">Not using the service</option>
+                  <option value="alternative">Found an alternative</option>
+                  <option value="other">Other reason</option>
+                </select>
+              </div>
+
+              <div class="mb-3" id="otherReasonContainer" style="display: none;">
+                <label for="otherReason" class="form-label">Please specify:</label>
+                <textarea class="form-control" id="otherReason" name="otherReason" rows="2"></textarea>
+              </div>
+
+              <div class="d-grid">
+                <button type="submit" class="btn btn-danger" id="deleteAccountBtn" disabled>
+                  <i class="fas fa-user-times me-2"></i> Permanently Delete My Account
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        document.addEventListener('DOMContentLoaded', function() {
+          const showDeleteConfirmationBtn = document.getElementById('showDeleteConfirmation');
+          const deleteConfirmation = document.getElementById('deleteConfirmation');
+          const confirmUsernameInput = document.getElementById('confirmUsername');
+          const deleteAccountBtn = document.getElementById('deleteAccountBtn');
+          const correctUsername = '<%= user.name %>';
+
+          // Show/hide delete confirmation section
+          showDeleteConfirmationBtn.addEventListener('click', function() {
+            deleteConfirmation.style.display = 'block';
+            showDeleteConfirmationBtn.style.display = 'none';
+            confirmUsernameInput.focus();
+          });
+
+          // Check if username matches to enable delete button
+          confirmUsernameInput.addEventListener('input', function() {
+            deleteAccountBtn.disabled = confirmUsernameInput.value !== correctUsername;
+          });
+
+          // Show/hide other reason field
+          const deleteReason = document.getElementById('deleteReason');
+          const otherReasonContainer = document.getElementById('otherReasonContainer');
+
+          deleteReason.addEventListener('change', function() {
+            otherReasonContainer.style.display = deleteReason.value === 'other' ? 'block' : 'none';
+          });
+
+          // Confirm before submission
+          document.getElementById('deleteAccountForm').addEventListener('submit', function(e) {
+            if (!confirm('Are you absolutely sure you want to delete your account? This action CANNOT be undone.')) {
+              e.preventDefault();
+            }
+          });
+        });
+      </script>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

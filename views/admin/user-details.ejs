@@ -1,0 +1,166 @@
+<%- include('../partials/header') %>
+
+<div class="container-fluid">
+  <!-- Mobile Navbar -->
+  <div class="d-md-none bg-gradient-primary text-white p-3 mb-3">
+    <div class="d-flex justify-content-between align-items-center">
+      <h4 class="mb-0">Admin Dashboard</h4>
+      <button class="btn text-white" id="sidebarToggle">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="row">
+    <!-- Sidebar -->
+    <div class="col-md-3 col-lg-2 p-0 d-none d-md-block sidebar-container">
+      <%- include('../partials/admin-sidebar') %>
+    </div>
+    
+    <!-- Overlay for mobile -->
+    <div class="sidebar-overlay d-md-none" id="sidebarOverlay"></div>
+    
+    <!-- Main Content -->
+    <div class="col-md-9 col-lg-10 admin-content">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>User Details</h2>
+        <a href="/admin/users" class="btn btn-outline-primary">
+          <i class="fas fa-arrow-left"></i> Back to Users
+        </a>
+      </div>
+      
+      <div class="row">
+        <div class="col-md-4">
+          <div class="card admin-card mb-4">
+            <div class="card-header bg-gradient-primary text-white">
+              <h5 class="mb-0">User Information</h5>
+            </div>
+            <div class="card-body">
+              <div class="text-center mb-4">
+                <i class="fas fa-user-circle fa-5x text-primary"></i>
+              </div>
+              <div class="mb-3">
+                <h5 class="mb-0"><%= user.name %></h5>
+                <p class="text-muted"><%= user.email %></p>
+              </div>
+              <div class="mb-3">
+                <p><strong>Role:</strong> 
+                  <% if (user.role === 'admin') { %>
+                    <span class="badge bg-danger">Admin</span>
+                  <% } else { %>
+                    <span class="badge bg-primary">User</span>
+                  <% } %>
+                </p>
+                <p><strong>Registered:</strong> <%= new Date(user.createdAt).toLocaleDateString() %></p>
+                <p><strong>Phone:</strong> <%= user.phone || 'Not provided' %></p>
+              </div>
+              
+              <% if (user.address && (user.address.street || user.address.city || user.address.state || user.address.postalCode || user.address.country)) { %>
+                <div class="mb-3">
+                  <h6>Address</h6>
+                  <p>
+                    <%= user.address.street || '' %><br>
+                    <%= user.address.city || '' %><%= user.address.city && user.address.state ? ', ' : '' %><%= user.address.state || '' %><br>
+                    <%= user.address.postalCode || '' %><br>
+                    <%= user.address.country || '' %>
+                  </p>
+                </div>
+              <% } else { %>
+                <div class="mb-3">
+                  <h6>Address</h6>
+                  <p>No address provided</p>
+                </div>
+              <% } %>
+            </div>
+          </div>
+          
+          <div class="card admin-card">
+            <div class="card-header bg-gradient-primary text-white">
+              <h5 class="mb-0">Update Role</h5>
+            </div>
+            <div class="card-body">
+              <form action="/admin/users/<%= user._id %>/role" method="POST">
+                <div class="mb-3">
+                  <label for="role" class="form-label">Role</label>
+                  <select class="form-select" id="role" name="role">
+                    <option value="user" <%= user.role === 'user' ? 'selected' : '' %>>User</option>
+                    <option value="admin" <%= user.role === 'admin' ? 'selected' : '' %>>Admin</option>
+                  </select>
+                </div>
+                <div class="d-grid">
+                  <button type="submit" class="btn btn-gradient">Update Role</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-8">
+          <div class="card admin-card">
+            <div class="card-header bg-gradient-primary text-white">
+              <h5 class="mb-0">User Orders</h5>
+            </div>
+            <div class="card-body">
+              <% if (orders && orders.length > 0) { %>
+                <div class="table-responsive">
+                  <table class="table">
+                    <thead>
+                      <tr>
+                        <th>Order ID</th>
+                        <th>Date</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th>Payment</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <% orders.forEach(order => { %>
+                        <tr>
+                          <td><%= order._id %></td>
+                          <td><%= new Date(order.createdAt).toLocaleDateString() %></td>
+                          <td>₹<%= order.totalPrice.toFixed(2) %></td>
+                          <td>
+                            <% if (order.status === 'pending') { %>
+                              <span class="badge bg-warning">Pending</span>
+                            <% } else if (order.status === 'processing') { %>
+                              <span class="badge bg-primary">Processing</span>
+                            <% } else if (order.status === 'shipped') { %>
+                              <span class="badge bg-info">Shipped</span>
+                            <% } else if (order.status === 'delivered') { %>
+                              <span class="badge bg-success">Delivered</span>
+                            <% } else if (order.status === 'cancelled') { %>
+                              <span class="badge bg-danger">Cancelled</span>
+                            <% } %>
+                          </td>
+                          <td>
+                            <% if (order.isPaid) { %>
+                              <span class="badge bg-success">Paid</span>
+                            <% } else { %>
+                              <span class="badge bg-danger">Unpaid</span>
+                            <% } %>
+                          </td>
+                          <td>
+                            <a href="/admin/orders/<%= order._id %>" class="btn btn-sm btn-primary">View</a>
+                          </td>
+                        </tr>
+                      <% }) %>
+                    </tbody>
+                  </table>
+                </div>
+              <% } else { %>
+                <div class="text-center py-4">
+                  <i class="fas fa-shopping-bag fa-3x text-muted mb-3"></i>
+                  <h5>No Orders</h5>
+                  <p>This user hasn't placed any orders yet.</p>
+                </div>
+              <% } %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

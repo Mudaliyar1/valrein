@@ -1,0 +1,91 @@
+<%- include('partials/header') %>
+
+  <div class="container my-5">
+    <div class="row">
+      <div class="col-md-6">
+        <h2 class="mb-4">Contact Us</h2>
+        <p class="lead mb-4">Have questions or feedback? We'd love to hear from you!</p>
+
+        <form action="/contact" method="POST">
+          <div class="mb-3">
+            <label for="name" class="form-label">Your Name</label>
+            <input type="text" class="form-control" id="name" name="name" required>
+          </div>
+          <div class="mb-3">
+            <label for="email" class="form-label">Email Address</label>
+            <input type="email" class="form-control" id="email" name="email" required>
+          </div>
+          <div class="mb-3">
+            <label for="subject" class="form-label">Subject</label>
+            <input type="text" class="form-control" id="subject" name="subject" required>
+          </div>
+          <div class="mb-3">
+            <label for="message" class="form-label">Message</label>
+            <textarea class="form-control" id="message" name="message" rows="5" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-gradient">Send Message</button>
+        </form>
+      </div>
+      <div class="col-md-6">
+        <div class="card card-glass h-100">
+          <div class="card-body p-4">
+            <h3 class="mb-4">Get in Touch</h3>
+
+            <div class="d-flex mb-4">
+              <div class="me-3">
+                <i class="fas fa-map-marker-alt fa-2x text-primary"></i>
+              </div>
+              <div>
+                <h5>Our Location</h5>
+                <p>123 Main Street, City, State, Country</p>
+              </div>
+            </div>
+
+            <div class="d-flex mb-4">
+              <div class="me-3">
+                <i class="fas fa-phone fa-2x text-primary"></i>
+              </div>
+              <div>
+                <h5>Phone Number</h5>
+                <p>+1 234 567 890</p>
+              </div>
+            </div>
+
+            <div class="d-flex mb-4">
+              <div class="me-3">
+                <i class="fas fa-envelope fa-2x text-primary"></i>
+              </div>
+              <div>
+                <h5>Email Address</h5>
+                <p>vijaymudaliyar224@gmail.com</p>
+              </div>
+            </div>
+
+            <div class="d-flex mb-4">
+              <div class="me-3">
+                <i class="fas fa-clock fa-2x text-primary"></i>
+              </div>
+              <div>
+                <h5>Business Hours</h5>
+                <p>Monday - Friday: 9:00 AM - 6:00 PM<br>
+                  Saturday: 10:00 AM - 4:00 PM<br>
+                  Sunday: Closed</p>
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <h5>Follow Us</h5>
+              <div class="social-icons">
+                <a href="#" class="me-3"><i class="fab fa-facebook-f fa-2x"></i></a>
+                <a href="#" class="me-3"><i class="fab fa-twitter fa-2x"></i></a>
+                <a href="#" class="me-3"><i class="fab fa-instagram fa-2x"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in fa-2x"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <%- include('partials/footer') %>

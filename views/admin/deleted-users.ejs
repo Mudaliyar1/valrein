@@ -1,0 +1,233 @@
+<%- include('../partials/header') %>
+
+<div class="container-fluid">
+  <!-- Mobile Navbar -->
+  <div class="d-md-none bg-gradient-primary text-white p-3 mb-3">
+    <div class="d-flex justify-content-between align-items-center">
+      <h4 class="mb-0">Admin Dashboard</h4>
+      <button class="btn text-white" id="sidebarToggle" style="font-size: 1.25rem; padding: 0.5rem;">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="row">
+    <!-- Sidebar -->
+    <div class="col-md-3 col-lg-2 p-0 d-none d-md-block sidebar-container" style="display: block !important;">
+      <%- include('../partials/admin-sidebar') %>
+    </div>
+
+    <!-- Overlay for mobile -->
+    <div class="sidebar-overlay d-md-none" id="sidebarOverlay"></div>
+
+    <!-- Main Content -->
+    <div class="col-md-9 col-lg-10 admin-content">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0"><i class="fas fa-user-times me-2"></i> Deleted Users</h2>
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="/admin/dashboard">Dashboard</a></li>
+            <li class="breadcrumb-item"><a href="/admin/users">Users</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Deleted Users</li>
+          </ol>
+        </nav>
+      </div>
+
+    <!-- Search and Filter -->
+    <div class="card admin-card mb-4">
+      <div class="card-body">
+        <form id="filterForm" action="/admin/deleted-users" method="GET" class="row g-3">
+          <div class="col-md-4">
+            <div class="input-group">
+              <input type="text" class="form-control" placeholder="Search by name, email, or reason" name="search" id="searchInput" value="<%= search %>">
+              <button class="btn btn-primary" type="button" id="searchBtn">
+                <i class="fas fa-search"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="col-md-3">
+            <select class="form-select filter-select" name="sortBy" id="sortBy">
+              <option value="deletedAt" <%= sortBy === 'deletedAt' ? 'selected' : '' %>>Sort by: Deletion Date</option>
+              <option value="name" <%= sortBy === 'name' ? 'selected' : '' %>>Sort by: Name</option>
+              <option value="email" <%= sortBy === 'email' ? 'selected' : '' %>>Sort by: Email</option>
+              <option value="orderCount" <%= sortBy === 'orderCount' ? 'selected' : '' %>>Sort by: Order Count</option>
+              <option value="totalSpent" <%= sortBy === 'totalSpent' ? 'selected' : '' %>>Sort by: Total Spent</option>
+            </select>
+          </div>
+
+          <div class="col-md-2">
+            <select class="form-select filter-select" name="order" id="order">
+              <option value="desc" <%= order === 'desc' ? 'selected' : '' %>>Descending</option>
+              <option value="asc" <%= order === 'asc' ? 'selected' : '' %>>Ascending</option>
+            </select>
+          </div>
+
+          <div class="col-md-2">
+            <select class="form-select filter-select" name="limit" id="limit">
+              <option value="10" <%= limit === 10 ? 'selected' : '' %>>10 per page</option>
+              <option value="25" <%= limit === 25 ? 'selected' : '' %>>25 per page</option>
+              <option value="50" <%= limit === 50 ? 'selected' : '' %>>50 per page</option>
+              <option value="100" <%= limit === 100 ? 'selected' : '' %>>100 per page</option>
+            </select>
+          </div>
+
+          <div class="col-md-1">
+            <a href="/admin/deleted-users" class="btn btn-outline-secondary w-100" data-no-loading="true">
+              <i class="fas fa-sync-alt"></i>
+            </a>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Deleted Users Table -->
+    <div class="card admin-card">
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table table-hover" id="deletedUsersTable">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Deletion Date</th>
+                <th>Reason</th>
+                <th>Orders</th>
+                <th>Total Spent</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% if (deletedUsers && deletedUsers.length > 0) { %>
+                <% deletedUsers.forEach(user => { %>
+                  <tr>
+                    <td><%= user.name %></td>
+                    <td><%= user.email %></td>
+                    <td><%= new Date(user.deletedAt).toLocaleString() %></td>
+                    <td><%= user.deletionReason %></td>
+                    <td><%= user.orderCount %></td>
+                    <td>₹<%= user.totalSpent.toFixed(2) %></td>
+                    <td>
+                      <a href="/admin/deleted-users/<%= user._id %>" class="btn btn-sm btn-primary">
+                        <i class="fas fa-eye"></i>
+                      </a>
+                    </td>
+                  </tr>
+                <% }) %>
+              <% } else { %>
+                <tr>
+                  <td colspan="7" class="text-center">No deleted users found</td>
+                </tr>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination -->
+        <% if (totalPages > 1) { %>
+          <nav aria-label="Page navigation" class="mt-4">
+            <ul class="pagination justify-content-center">
+              <li class="page-item <%= currentPage === 1 ? 'disabled' : '' %>">
+                <a class="page-link" href="/admin/deleted-users?page=<%= currentPage - 1 %>&search=<%= search %>&sortBy=<%= sortBy %>&order=<%= order %>&limit=<%= limit %>">
+                  <i class="fas fa-chevron-left"></i>
+                </a>
+              </li>
+
+              <% for(let i = 1; i <= totalPages; i++) { %>
+                <% if (i === 1 || i === totalPages || (i >= currentPage - 2 && i <= currentPage + 2)) { %>
+                  <li class="page-item <%= i === currentPage ? 'active' : '' %>">
+                    <a class="page-link" href="/admin/deleted-users?page=<%= i %>&search=<%= search %>&sortBy=<%= sortBy %>&order=<%= order %>&limit=<%= limit %>">
+                      <%= i %>
+                    </a>
+                  </li>
+                <% } else if (i === currentPage - 3 || i === currentPage + 3) { %>
+                  <li class="page-item disabled">
+                    <span class="page-link">...</span>
+                  </li>
+                <% } %>
+              <% } %>
+
+              <li class="page-item <%= currentPage === totalPages ? 'disabled' : '' %>">
+                <a class="page-link" href="/admin/deleted-users?page=<%= currentPage + 1 %>&search=<%= search %>&sortBy=<%= sortBy %>&order=<%= order %>&limit=<%= limit %>">
+                  <i class="fas fa-chevron-right"></i>
+                </a>
+              </li>
+            </ul>
+          </nav>
+        <% } %>
+
+        <!-- Results Summary -->
+        <div class="text-center text-muted mt-3">
+          Showing <%= deletedUsers.length %> of <%= totalDocs %> deleted users
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const filterForm = document.getElementById('filterForm');
+    const searchInput = document.getElementById('searchInput');
+    const searchBtn = document.getElementById('searchBtn');
+    const selectFields = document.querySelectorAll('.filter-select');
+    const deletedUsersTable = document.getElementById('deletedUsersTable');
+    const tableRows = deletedUsersTable.querySelectorAll('tbody tr');
+
+    // Client-side filtering function
+    function applyClientSideFilters() {
+      const searchTerm = searchInput.value.toLowerCase();
+
+      // Filter table rows based on search term
+      tableRows.forEach(row => {
+        const name = row.cells[0].textContent.toLowerCase();
+        const email = row.cells[1].textContent.toLowerCase();
+        const reason = row.cells[3].textContent.toLowerCase();
+
+        if (name.includes(searchTerm) || email.includes(searchTerm) || reason.includes(searchTerm)) {
+          row.style.display = '';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+    }
+
+    // Handle search button click
+    searchBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+      applyClientSideFilters();
+    });
+
+    // Handle search input enter key
+    searchInput.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        applyClientSideFilters();
+      }
+    });
+
+    // Live search with debounce
+    let searchTimeout;
+    searchInput.addEventListener('input', function() {
+      clearTimeout(searchTimeout);
+      searchTimeout = setTimeout(function() {
+        applyClientSideFilters();
+      }, 300);
+    });
+
+    // Handle select fields change - use server-side filtering for these
+    selectFields.forEach(select => {
+      select.addEventListener('change', function() {
+        // Add data-no-loading attribute to prevent loading overlay
+        filterForm.setAttribute('data-no-loading', 'true');
+        filterForm.submit();
+      });
+    });
+  });
+</script>
+
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

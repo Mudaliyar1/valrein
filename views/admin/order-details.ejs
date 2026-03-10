@@ -1,0 +1,185 @@
+<%- include('../partials/header') %>
+
+<div class="container-fluid">
+  <!-- Mobile Navbar -->
+  <div class="d-md-none bg-gradient-primary text-white p-3 mb-3">
+    <div class="d-flex justify-content-between align-items-center">
+      <h4 class="mb-0">Admin Dashboard</h4>
+      <button class="btn text-white" id="sidebarToggle">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="row">
+    <!-- Sidebar -->
+    <div class="col-md-3 col-lg-2 p-0 d-none d-md-block sidebar-container">
+      <%- include('../partials/admin-sidebar') %>
+    </div>
+
+    <!-- Overlay for mobile -->
+    <div class="sidebar-overlay d-md-none" id="sidebarOverlay"></div>
+
+    <!-- Main Content -->
+    <div class="col-md-9 col-lg-10 admin-content">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Order Details</h2>
+        <a href="/admin/orders" class="btn btn-outline-primary">
+          <i class="fas fa-arrow-left"></i> Back to Orders
+        </a>
+      </div>
+
+      <div class="row">
+        <div class="col-md-8">
+          <div class="card admin-card mb-4">
+            <div class="card-header bg-gradient-primary text-white">
+              <h5 class="mb-0">Order #<%= order._id %></h5>
+            </div>
+            <div class="card-body">
+              <div class="row mb-4">
+                <div class="col-md-6">
+                  <h6>Order Information</h6>
+                  <p><strong>Date:</strong> <%= new Date(order.createdAt).toLocaleString() %></p>
+                  <p>
+                    <strong>Status:</strong>
+                    <% if (order.status === 'pending') { %>
+                      <span class="badge bg-warning">Pending</span>
+                    <% } else if (order.status === 'processing') { %>
+                      <span class="badge bg-primary">Processing</span>
+                    <% } else if (order.status === 'shipped') { %>
+                      <span class="badge bg-info">Shipped</span>
+                    <% } else if (order.status === 'delivered') { %>
+                      <span class="badge bg-success">Delivered</span>
+                    <% } else if (order.status === 'cancelled') { %>
+                      <span class="badge bg-danger">Cancelled</span>
+                    <% } %>
+                  </p>
+                  <p>
+                    <strong>Payment:</strong>
+                    <% if (order.isPaid) { %>
+                      <span class="badge bg-success">Paid on <%= new Date(order.paidAt).toLocaleString() %></span>
+                    <% } else { %>
+                      <span class="badge bg-danger">Not Paid</span>
+                    <% } %>
+                  </p>
+                  <p><strong>Payment Method:</strong> <%= order.paymentMethod === 'razorpay' ? 'Online Payment' : 'Cash on Delivery' %></p>
+                  <% if (order.paymentMethod === 'razorpay' && order.isPaid) { %>
+                    <p><strong>Transaction ID:</strong> <%= order.paymentResult.razorpay_payment_id %></p>
+                  <% } %>
+                </div>
+                <div class="col-md-6">
+                  <h6>Customer Information</h6>
+                  <p><strong>Name:</strong> <%= order.user.name %></p>
+                  <p><strong>Email:</strong> <%= order.user.email %></p>
+                  <p><strong>Phone:</strong> <%= order.shippingAddress.phone || order.user.phone || 'N/A' %></p>
+                  <a href="/admin/users/<%= order.user._id %>" class="btn btn-sm btn-outline-primary">View Customer</a>
+                </div>
+              </div>
+
+              <div class="row mb-4">
+                <div class="col-md-12">
+                  <h6>Shipping Address</h6>
+                  <p>
+                    <%= order.shippingAddress.address %>,
+                    <%= order.shippingAddress.city %>,
+                    <%= order.shippingAddress.state %>,
+                    <%= order.shippingAddress.postalCode %>,
+                    <%= order.shippingAddress.country %>
+                  </p>
+                </div>
+              </div>
+
+              <h6>Order Items</h6>
+              <div class="table-responsive">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Image</th>
+                      <th>Product</th>
+                      <th>Price</th>
+                      <th>Quantity</th>
+                      <th>Total</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <% order.orderItems.forEach(item => { %>
+                      <tr>
+                        <td>
+                          <img src="<%= item.image %>" alt="<%= item.name %>" width="50" height="50" class="rounded">
+                        </td>
+                        <td><%= item.name %></td>
+                        <td>₹<%= item.price.toFixed(2) %></td>
+                        <td><%= item.quantity %></td>
+                        <td>₹<%= (item.price * item.quantity).toFixed(2) %></td>
+                      </tr>
+                    <% }) %>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card admin-card mb-4">
+            <div class="card-header bg-gradient-primary text-white">
+              <h5 class="mb-0">Order Summary</h5>
+            </div>
+            <div class="card-body">
+              <div class="d-flex justify-content-between mb-2">
+                <span>Items:</span>
+                <span>₹<%= order.itemsPrice.toFixed(2) %></span>
+              </div>
+              <div class="d-flex justify-content-between mb-2">
+                <span>Shipping:</span>
+                <span>
+                  <form action="/admin/orders/<%= order._id %>/shipping" method="POST" class="d-inline shipping-form">
+                    <div class="input-group input-group-sm">
+                      <span class="input-group-text">₹</span>
+                      <input type="number" class="form-control form-control-sm" name="shippingPrice" value="<%= order.shippingPrice %>" min="0" step="1" style="width: 70px;">
+                      <button type="submit" class="btn btn-sm btn-outline-primary">Update</button>
+                    </div>
+                  </form>
+                </span>
+              </div>
+              <div class="d-flex justify-content-between mb-2">
+                <span>Tax:</span>
+                <span>₹<%= order.taxPrice.toFixed(2) %></span>
+              </div>
+              <hr>
+              <div class="d-flex justify-content-between fw-bold mb-4">
+                <span>Total:</span>
+                <span>₹<%= order.totalPrice.toFixed(2) %></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card admin-card">
+            <div class="card-header bg-gradient-primary text-white">
+              <h5 class="mb-0">Update Order Status</h5>
+            </div>
+            <div class="card-body">
+              <form action="/admin/orders/<%= order._id %>/status" method="POST">
+                <div class="mb-3">
+                  <label for="status" class="form-label">Status</label>
+                  <select class="form-select" id="status" name="status">
+                    <option value="pending" <%= order.status === 'pending' ? 'selected' : '' %>>Pending</option>
+                    <option value="processing" <%= order.status === 'processing' ? 'selected' : '' %>>Processing</option>
+                    <option value="shipped" <%= order.status === 'shipped' ? 'selected' : '' %>>Shipped</option>
+                    <option value="delivered" <%= order.status === 'delivered' ? 'selected' : '' %>>Delivered</option>
+                    <option value="cancelled" <%= order.status === 'cancelled' ? 'selected' : '' %>>Cancelled</option>
+                  </select>
+                </div>
+                <div class="d-grid">
+                  <button type="submit" class="btn btn-gradient">Update Status</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

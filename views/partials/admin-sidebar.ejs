@@ -1,0 +1,55 @@
+<div class="sidebar" id="desktopSidebar">
+  <div class="d-flex justify-content-between align-items-center mb-4 px-3">
+    <h4 class="mb-0">Admin Dashboard</h4>
+    <button class="btn d-md-none" id="sidebarClose">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+  <ul class="nav flex-column">
+    <li class="nav-item">
+      <a class="nav-link <%= title === 'Admin Dashboard' ? 'active' : '' %>" href="/admin/dashboard">
+        <i class="fas fa-tachometer-alt"></i> Dashboard
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link <%= title === 'Product Management' || title === 'Add Product' || title === 'Edit Product' ? 'active' : '' %>" href="/admin/products">
+        <i class="fas fa-box"></i> Products
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link <%= title === 'Category Management' ? 'active' : '' %>" href="/admin/categories">
+        <i class="fas fa-tags"></i> Categories
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link <%= title === 'Order Management' || title.includes('Order #') ? 'active' : '' %>" href="/admin/orders">
+        <i class="fas fa-shopping-cart"></i> Orders
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link <%= title === 'User Management' || title.includes('User:') && !title.includes('Deleted') ? 'active' : '' %>" href="/admin/users">
+        <i class="fas fa-users"></i> Users
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link <%= title === 'Deleted Users' || title.includes('Deleted User:') ? 'active' : '' %>" href="/admin/deleted-users">
+        <i class="fas fa-user-times"></i> Deleted Users
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link <%= title === 'Contact Management' ? 'active' : '' %>" href="/admin/contacts">
+        <i class="fas fa-envelope"></i> Contacts
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link <%= title === 'Payment Management' ? 'active' : '' %>" href="/admin/payments">
+        <i class="fas fa-credit-card"></i> Payments
+      </a>
+    </li>
+    <li class="nav-item mt-4">
+      <a class="nav-link" href="/">
+        <i class="fas fa-home"></i> Back to Site
+      </a>
+    </li>
+  </ul>
+</div>

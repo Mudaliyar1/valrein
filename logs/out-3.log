@@ -1,0 +1,21 @@
+✅ Environment variables validated
+🔄 Attempting MongoDB connection...
+📍 URI: mongodb+srv://valreins:****@valrein.ykiagiv.mongodb.net/valrein?retryWrites=true&w=majority&serverSelectionTimeoutMS=5000
+Review model not found, skipping review deletion
+✅ Server running on port 3000 [production]
+✅ MongoDB Connected: ac-0lp8ckd-shard-00-02.ykiagiv.mongodb.net
+📊 Database: valrein
+✅ Environment variables validated
+🔄 Attempting MongoDB connection...
+📍 URI: mongodb+srv://valreins:****@valrein.ykiagiv.mongodb.net/valrein?retryWrites=true&w=majority&serverSelectionTimeoutMS=5000
+Review model not found, skipping review deletion
+✅ Server running on port 3000 [production]
+✅ MongoDB Connected: ac-0lp8ckd-shard-00-01.ykiagiv.mongodb.net
+📊 Database: valrein
+✅ Environment variables validated
+🔄 Attempting MongoDB connection...
+📍 URI: mongodb+srv://valreins:****@valrein.ykiagiv.mongodb.net/valrein?retryWrites=true&w=majority&serverSelectionTimeoutMS=5000
+Review model not found, skipping review deletion
+✅ Server running on port 3000 [production]
+✅ MongoDB Connected: ac-0lp8ckd-shard-00-00.ykiagiv.mongodb.net
+📊 Database: valrein

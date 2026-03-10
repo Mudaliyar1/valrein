@@ -1,0 +1,397 @@
+<%- include('partials/header') %>
+
+  <!-- Hero Carousel -->
+  <div class="container mt-4">
+    <div id="heroCarousel" class="carousel slide carousel-fade hero-carousel" data-bs-ride="carousel">
+      <!-- Indicators -->
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true"
+          aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+      </div>
+
+      <!-- Carousel items -->
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="https://via.placeholder.com/1200x500" class="d-block w-100" alt="Welcome to Rapira">
+          <div class="carousel-caption">
+            <h1>Welcome to Rapira</h1>
+            <p class="lead">Your one-stop shop for quality products at affordable prices.</p>
+            <a href="/shop" class="btn btn-gradient">Shop Now</a>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img src="https://via.placeholder.com/1200x500" class="d-block w-100" alt="New Arrivals">
+          <div class="carousel-caption">
+            <h1>New Arrivals</h1>
+            <p class="lead">Discover our latest collection of trending products.</p>
+            <a href="/shop?sort=newest" class="btn btn-gradient">Explore Now</a>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img src="https://via.placeholder.com/1200x500" class="d-block w-100" alt="Special Offers">
+          <div class="carousel-caption">
+            <h1>Special Offers</h1>
+            <p class="lead">Limited time deals on selected products. Don't miss out!</p>
+            <a href="/shop?discount=true" class="btn btn-gradient">View Deals</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // Initialize the carousel with auto-sliding
+      const heroCarousel = new bootstrap.Carousel(document.getElementById('heroCarousel'), {
+        interval: 5000,  // Change slide every 5 seconds
+        wrap: true,      // Continuous loop
+        touch: true,     // Enable touch swiping on mobile
+        pause: 'hover'   // Pause on mouse hover
+      });
+    });
+  </script>
+
+  <div class="container">
+    <!-- Promotional Banner -->
+    <section class="mb-5 mt-5">
+      <div class="card card-glass overflow-hidden">
+        <div class="row g-0">
+          <div class="col-md-6 bg-gradient-primary text-white p-4 p-md-5 d-flex flex-column justify-content-center">
+            <h2 class="display-6 mb-3">Summer Sale</h2>
+            <p class="lead mb-4">Enjoy up to 50% off on selected items. Limited time offer!</p>
+            <div>
+              <a href="/shop" class="btn btn-light">Shop Now</a>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <img src="https://via.placeholder.com/800x400" alt="Summer Sale"
+              class="img-fluid h-100 w-100 object-fit-cover">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="mb-5">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+          <h2 class="mb-1">Featured Products</h2>
+          <p class="text-muted">Handpicked by our experts</p>
+        </div>
+        <a href="/shop" class="btn btn-gradient">View All</a>
+      </div>
+      <div class="row">
+        <% if (featuredProducts && featuredProducts.length> 0) { %>
+          <% featuredProducts.forEach(product=> { %>
+            <div class="col-md-3 col-sm-6">
+              <div class="card product-card">
+                <img src="<%= product.images[0] %>" class="card-img-top" alt="<%= product.name %>">
+                <div class="card-body">
+                  <h5 class="card-title">
+                    <%= product.name %>
+                  </h5>
+                  <div class="d-flex justify-content-between align-items-center">
+                    <span class="price">₹<%= product.price.toFixed(2) %></span>
+                    <a href="/product/<%= product._id %>" class="btn btn-sm btn-primary">View</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <% }) %>
+              <% } else { %>
+                <div class="col-12">
+                  <p>No featured products available.</p>
+                </div>
+                <% } %>
+      </div>
+    </section>
+
+    <!-- Trending Products Carousel -->
+    <section class="mb-5">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+          <h2 class="mb-1">Trending Now</h2>
+          <p class="text-muted">Our most popular products</p>
+        </div>
+        <a href="/shop?sort=popular" class="btn btn-outline-primary">View All</a>
+      </div>
+
+      <div id="trendingCarousel" class="carousel slide" data-bs-ride="carousel">
+        <!-- Controls -->
+        <div class="d-flex justify-content-end mb-3">
+          <button class="btn btn-sm btn-outline-secondary me-2" type="button" data-bs-target="#trendingCarousel"
+            data-bs-slide="prev">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-target="#trendingCarousel"
+            data-bs-slide="next">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+
+        <!-- Carousel items -->
+        <div class="carousel-inner">
+          <% if (featuredProducts && featuredProducts.length> 0) { %>
+            <% for(let i=0; i < featuredProducts.length; i +=4) { %>
+              <div class="carousel-item <%= i === 0 ? 'active' : '' %>">
+                <div class="row">
+                  <% for(let j=i; j < i + 4 && j < featuredProducts.length; j++) { %>
+                    <div class="col-6 col-md-3">
+                      <div class="card product-card h-100 border-0">
+                        <div class="position-relative">
+                          <img src="<%= featuredProducts[j].images[0] %>" class="card-img-top"
+                            alt="<%= featuredProducts[j].name %>">
+                          <% if (featuredProducts[j].stock <=0) { %>
+                            <div
+                              class="position-absolute top-0 start-0 bg-danger text-white small py-1 px-2 m-2 rounded-pill">
+                              Out of Stock</div>
+                            <% } %>
+                        </div>
+                        <div class="card-body d-flex flex-column p-3">
+                          <h5 class="card-title small text-truncate">
+                            <%= featuredProducts[j].name %>
+                          </h5>
+                          <div class="mb-2">
+                            <% for (let k=1; k <=5; k++) { %>
+                              <% if (k <=Math.round(featuredProducts[j].rating || 0)) { %>
+                                <i class="fas fa-star text-warning small"></i>
+                                <% } else { %>
+                                  <i class="far fa-star text-warning small"></i>
+                                  <% } %>
+                                    <% } %>
+                          </div>
+                          <div class="mt-auto">
+                            <div class="d-flex justify-content-between align-items-center">
+                              <span class="price small fw-bold">₹<%= featuredProducts[j].price.toFixed(2) %></span>
+                              <a href="/product/<%= featuredProducts[j]._id %>" class="btn btn-sm btn-primary">View</a>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <% } %>
+                </div>
+              </div>
+              <% } %>
+                <% } else { %>
+                  <div class="carousel-item active">
+                    <div class="row">
+                      <div class="col-12 text-center py-5">
+                        <p>No trending products available at the moment.</p>
+                      </div>
+                    </div>
+                  </div>
+                  <% } %>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        // Initialize the trending products carousel
+        const trendingCarousel = new bootstrap.Carousel(document.getElementById('trendingCarousel'), {
+          interval: 6000,  // Change slide every 6 seconds
+          wrap: true,      // Continuous loop
+          touch: true      // Enable touch swiping on mobile
+        });
+      });
+    </script>
+
+    <!-- Categories -->
+    <section class="mb-5">
+      <h2 class="mb-4">Shop by Category</h2>
+      <div class="row">
+        <% if (categories && categories.length> 0) { %>
+          <% categories.forEach(category=> { %>
+            <div class="col-md-4 col-sm-6">
+              <div class="category-card">
+                <% if (category.image) { %>
+                  <img src="<%= category.image %>" alt="<%= category.name %>">
+                  <% } else { %>
+                    <img src="https://via.placeholder.com/300x200" alt="<%= category.name %>">
+                    <% } %>
+                      <div class="category-overlay">
+                        <div class="category-name">
+                          <%= category.name %>
+                        </div>
+                        <a href="/shop?category=<%= category._id %>" class="btn btn-sm btn-light mt-2">Shop Now</a>
+                      </div>
+              </div>
+            </div>
+            <% }) %>
+              <% } else { %>
+                <div class="col-12">
+                  <p>No categories available.</p>
+                </div>
+                <% } %>
+      </div>
+    </section>
+
+    <!-- New Arrivals -->
+    <section class="mb-5">
+      <h2 class="mb-4">New Arrivals</h2>
+      <div class="row">
+        <% if (newArrivals && newArrivals.length> 0) { %>
+          <% newArrivals.forEach(product=> { %>
+            <div class="col-md-3 col-sm-6">
+              <div class="card product-card">
+                <img src="<%= product.images[0] %>" class="card-img-top" alt="<%= product.name %>">
+                <div class="card-body">
+                  <h5 class="card-title">
+                    <%= product.name %>
+                  </h5>
+                  <div class="d-flex justify-content-between align-items-center">
+                    <span class="price">₹<%= product.price.toFixed(2) %></span>
+                    <a href="/product/<%= product._id %>" class="btn btn-sm btn-primary">View</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <% }) %>
+              <% } else { %>
+                <div class="col-12">
+                  <p>No new arrivals available.</p>
+                </div>
+                <% } %>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="mb-5 py-5">
+      <div class="text-center mb-5">
+        <h2 class="mb-2">What Our Customers Say</h2>
+        <p class="text-muted">Trusted by thousands of satisfied customers</p>
+      </div>
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <div class="card card-glass h-100 border-0">
+            <div class="card-body p-4">
+              <div class="d-flex mb-4">
+                <% for(let i=0; i < 5; i++) { %>
+                  <i class="fas fa-star text-warning me-1"></i>
+                  <% } %>
+              </div>
+              <p class="card-text mb-4">"I'm extremely impressed with the quality of products and the fast delivery.
+                Will definitely shop here again!"</p>
+              <div class="d-flex align-items-center mt-auto">
+                <div class="flex-shrink-0">
+                  <img src="https://via.placeholder.com/50" class="rounded-circle" width="50" height="50"
+                    alt="Customer">
+                </div>
+                <div class="flex-grow-1 ms-3">
+                  <h6 class="mb-0">Sarah Johnson</h6>
+                  <small class="text-muted">Loyal Customer</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="card card-glass h-100 border-0">
+            <div class="card-body p-4">
+              <div class="d-flex mb-4">
+                <% for(let i=0; i < 5; i++) { %>
+                  <i class="fas fa-star text-warning me-1"></i>
+                  <% } %>
+              </div>
+              <p class="card-text mb-4">"The customer service is exceptional. They went above and beyond to help me with
+                my order. Highly recommended!"</p>
+              <div class="d-flex align-items-center mt-auto">
+                <div class="flex-shrink-0">
+                  <img src="https://via.placeholder.com/50" class="rounded-circle" width="50" height="50"
+                    alt="Customer">
+                </div>
+                <div class="flex-grow-1 ms-3">
+                  <h6 class="mb-0">Michael Brown</h6>
+                  <small class="text-muted">New Customer</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="card card-glass h-100 border-0">
+            <div class="card-body p-4">
+              <div class="d-flex mb-4">
+                <% for(let i=0; i < 5; i++) { %>
+                  <i class="fas fa-star text-warning me-1"></i>
+                  <% } %>
+              </div>
+              <p class="card-text mb-4">"The products are of excellent quality and the prices are very reasonable. I've
+                already recommended Rapira to all my friends!"</p>
+              <div class="d-flex align-items-center mt-auto">
+                <div class="flex-shrink-0">
+                  <img src="https://via.placeholder.com/50" class="rounded-circle" width="50" height="50"
+                    alt="Customer">
+                </div>
+                <div class="flex-grow-1 ms-3">
+                  <h6 class="mb-0">Emily Davis</h6>
+                  <small class="text-muted">Regular Customer</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="mb-5 py-5 bg-light rounded-3">
+      <div class="text-center mb-5">
+        <h2 class="mb-2">Why Choose Us</h2>
+        <p class="text-muted">We're committed to providing the best shopping experience</p>
+      </div>
+      <div class="row">
+        <div class="col-md-3 col-sm-6 mb-4">
+          <div class="card card-glass text-center p-4 h-100">
+            <div class="mb-3">
+              <i class="fas fa-shipping-fast fa-3x text-primary"></i>
+            </div>
+            <h5>Fast Delivery</h5>
+            <p>Quick delivery to your doorstep</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6 mb-4">
+          <div class="card card-glass text-center p-4 h-100">
+            <div class="mb-3">
+              <i class="fas fa-shield-alt fa-3x text-primary"></i>
+            </div>
+            <h5>Secure Payments</h5>
+            <p>Safe and secure payment options</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6 mb-4">
+          <div class="card card-glass text-center p-4 h-100">
+            <div class="mb-3">
+              <i class="fas fa-undo fa-3x text-primary"></i>
+            </div>
+            <h5>Easy Returns</h5>
+            <p>Hassle-free return policy</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6 mb-4">
+          <div class="card card-glass text-center p-4 h-100">
+            <div class="mb-3">
+              <i class="fas fa-headset fa-3x text-primary"></i>
+            </div>
+            <h5>24/7 Support</h5>
+            <p>Round-the-clock customer service</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <%- include('partials/footer') %>

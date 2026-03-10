@@ -1,0 +1,168 @@
+/* Carousel Styles */
+
+/* Product Carousel */
+#trendingCarousel {
+  padding-bottom: 20px;
+}
+
+#trendingCarousel .carousel-item {
+  height: auto;
+  transition: transform 0.8s ease-in-out;
+}
+
+#trendingCarousel .product-card {
+  transition: all 0.3s ease;
+  margin-bottom: 10px;
+}
+
+#trendingCarousel .product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+#trendingCarousel .card-img-top {
+  height: 180px;
+  object-fit: cover;
+}
+
+@media (max-width: 768px) {
+  #trendingCarousel .card-img-top {
+    height: 140px;
+  }
+}
+
+.hero-carousel {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 30px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.hero-carousel .carousel-inner {
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.carousel-item {
+  height: 500px;
+}
+
+@media (max-width: 768px) {
+  .carousel-item {
+    height: 300px;
+  }
+}
+
+.carousel-item img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+}
+
+.carousel-caption {
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border-radius: 10px;
+  padding: 20px;
+  max-width: 80%;
+  margin: 0 auto;
+  bottom: 40px;
+}
+
+@media (max-width: 768px) {
+  .carousel-caption {
+    bottom: 20px;
+    padding: 15px;
+  }
+
+  .carousel-caption h1 {
+    font-size: 1.5rem;
+  }
+
+  .carousel-caption p {
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .carousel-caption .btn {
+    font-size: 0.8rem;
+    padding: 0.3rem 0.8rem;
+  }
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+  width: 5%;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.hero-carousel:hover .carousel-control-prev,
+.hero-carousel:hover .carousel-control-next {
+  opacity: 0.8;
+}
+
+.carousel-indicators {
+  margin-bottom: 15px;
+}
+
+.carousel-indicators button {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.5);
+  border: none;
+  margin: 0 5px;
+}
+
+.carousel-indicators button.active {
+  background-color: white;
+  transform: scale(1.2);
+}
+
+/* Smooth transition effect */
+.carousel-item {
+  transition: transform 1.2s ease-in-out;
+}
+
+/* Fade effect */
+.carousel-fade .carousel-item {
+  opacity: 0;
+  transition: opacity 0.8s ease-in-out;
+}
+
+.carousel-fade .carousel-item.active {
+  opacity: 1;
+}
+
+/* Gradient overlay */
+.carousel-item::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.5) 100%);
+  z-index: 1;
+}
+
+.carousel-caption {
+  z-index: 2;
+}
+
+/* Carousel animation */
+@keyframes zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.1);
+  }
+}
+
+.carousel-item.active img {
+  animation: zoom 20s forwards;
+}

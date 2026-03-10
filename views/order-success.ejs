@@ -1,0 +1,49 @@
+<%- include('partials/header') %>
+
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card card-glass text-center p-5">
+        <div class="mb-4">
+          <i class="fas fa-check-circle fa-5x text-success"></i>
+        </div>
+        <h2 class="mb-3">Order Placed Successfully!</h2>
+        <p class="lead mb-4">Thank you for your purchase. Your order has been received and is being processed.</p>
+        
+        <div class="row mb-4">
+          <div class="col-md-6 mx-auto">
+            <div class="d-flex justify-content-between mb-2">
+              <strong>Order ID:</strong>
+              <span><%= order._id %></span>
+            </div>
+            <div class="d-flex justify-content-between mb-2">
+              <strong>Date:</strong>
+              <span><%= new Date(order.createdAt).toLocaleDateString() %></span>
+            </div>
+            <div class="d-flex justify-content-between mb-2">
+              <strong>Total Amount:</strong>
+              <span>₹<%= order.totalPrice.toFixed(2) %></span>
+            </div>
+            <div class="d-flex justify-content-between mb-2">
+              <strong>Payment Method:</strong>
+              <span><%= order.paymentMethod === 'razorpay' ? 'Online Payment' : 'Cash on Delivery' %></span>
+            </div>
+            <% if (order.paymentMethod === 'razorpay' && order.isPaid) { %>
+              <div class="d-flex justify-content-between mb-2">
+                <strong>Transaction ID:</strong>
+                <span><%= order.paymentResult.razorpay_payment_id %></span>
+              </div>
+            <% } %>
+          </div>
+        </div>
+        
+        <div class="d-flex justify-content-center gap-3">
+          <a href="/orders" class="btn btn-primary">View Orders</a>
+          <a href="/" class="btn btn-outline-primary">Continue Shopping</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

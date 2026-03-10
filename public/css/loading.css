@@ -1,0 +1,111 @@
+/* Loading Indicators CSS */
+
+/* Spinner Animation */
+@keyframes spinner {
+  to {transform: rotate(360deg);}
+}
+
+/* Disable loading for admin pages */
+body.admin-page .page-loading,
+body.admin-page .page-loading-spinner {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+/* Button Loading Spinner */
+.btn-loading {
+  position: relative;
+  pointer-events: none;
+  color: transparent !important;
+}
+
+.btn-loading:after {
+  content: '';
+  position: absolute;
+  top: calc(50% - 0.5em);
+  left: calc(50% - 0.5em);
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: spinner 0.75s linear infinite;
+}
+
+/* Different sizes for button spinners */
+.btn-sm.btn-loading:after {
+  width: 0.8em;
+  height: 0.8em;
+}
+
+.btn-lg.btn-loading:after {
+  width: 1.2em;
+  height: 1.2em;
+}
+
+/* Page Loading Overlay */
+.page-loading {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+
+.page-loading.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.page-loading-spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: #fff;
+  animation: spinner 1s linear infinite;
+}
+
+/* Dark mode support */
+body.dark-mode .page-loading {
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+/* Form loading state */
+.form-loading .form-control,
+.form-loading .form-select,
+.form-loading .btn:not(.btn-loading) {
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+/* Loading Placeholder Animation */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.loading-placeholder {
+  display: inline-block;
+  height: 1em;
+  position: relative;
+  overflow: hidden;
+  background-color: #DDDBDD;
+  border-radius: 3px;
+  animation: shimmer 2s infinite linear;
+  background: linear-gradient(to right, #f6f7f8 8%, #edeef1 18%, #f6f7f8 33%);
+  background-size: 1000px 100%;
+}

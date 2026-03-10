@@ -1,0 +1,206 @@
+<%- include('../partials/header') %>
+
+<div class="container-fluid">
+  <!-- Mobile Navbar -->
+  <div class="d-md-none bg-gradient-primary text-white p-3 mb-3">
+    <div class="d-flex justify-content-between align-items-center">
+      <h4 class="mb-0">Admin Dashboard</h4>
+      <button class="btn text-white" id="sidebarToggle">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="row">
+    <!-- Sidebar -->
+    <div class="col-md-3 col-lg-2 p-0 d-none d-md-block sidebar-container">
+      <%- include('../partials/admin-sidebar') %>
+    </div>
+    
+    <!-- Overlay for mobile -->
+    <div class="sidebar-overlay d-md-none" id="sidebarOverlay"></div>
+    
+    <!-- Main Content -->
+    <div class="col-md-9 col-lg-10 admin-content">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Payment Details</h2>
+        <a href="/admin/payments" class="btn btn-outline-primary">
+          <i class="fas fa-arrow-left"></i> Back to Payments
+        </a>
+      </div>
+      
+      <div class="row">
+        <div class="col-md-8">
+          <div class="card admin-card mb-4">
+            <div class="card-header bg-gradient-primary text-white">
+              <h5 class="mb-0">Transaction Information</h5>
+            </div>
+            <div class="card-body">
+              <div class="row mb-4">
+                <div class="col-md-6">
+                  <h6>Transaction Details</h6>
+                  <p><strong>Transaction ID:</strong> <%= transaction._id %></p>
+                  <p><strong>Payment ID:</strong> <%= transaction.paymentId %></p>
+                  <p><strong>Order ID:</strong> <%= transaction.orderId %></p>
+                  <p><strong>Amount:</strong> ₹<%= transaction.amount.toFixed(2) %></p>
+                  <p><strong>Date:</strong> <%= new Date(transaction.createdAt).toLocaleString() %></p>
+                  <p>
+                    <strong>Status:</strong>
+                    <% if (transaction.status === 'captured') { %>
+                      <span class="badge bg-success">Captured</span>
+                    <% } else if (transaction.status === 'authorized') { %>
+                      <span class="badge bg-primary">Authorized</span>
+                    <% } else if (transaction.status === 'refunded') { %>
+                      <span class="badge bg-warning">Refunded</span>
+                    <% } else if (transaction.status === 'failed') { %>
+                      <span class="badge bg-danger">Failed</span>
+                    <% } else { %>
+                      <span class="badge bg-secondary"><%= transaction.status %></span>
+                    <% } %>
+                  </p>
+                  <p>
+                    <strong>Refund Status:</strong>
+                    <% if (transaction.refundStatus === 'none') { %>
+                      <span class="badge bg-secondary">No Refund</span>
+                    <% } else if (transaction.refundStatus === 'partial') { %>
+                      <span class="badge bg-warning">Partial Refund</span>
+                    <% } else if (transaction.refundStatus === 'full') { %>
+                      <span class="badge bg-danger">Full Refund</span>
+                    <% } %>
+                  </p>
+                  <% if (transaction.refundId) { %>
+                    <p><strong>Refund ID:</strong> <%= transaction.refundId %></p>
+                    <p><strong>Refund Amount:</strong> ₹<%= transaction.refundAmount.toFixed(2) %></p>
+                  <% } %>
+                </div>
+                <div class="col-md-6">
+                  <h6>Customer Information</h6>
+                  <p><strong>Name:</strong> <%= transaction.user.name %></p>
+                  <p><strong>Email:</strong> <%= transaction.user.email %></p>
+                  <p><strong>Phone:</strong> <%= transaction.user.phone || 'N/A' %></p>
+                  <a href="/admin/users/<%= transaction.user._id %>" class="btn btn-sm btn-outline-primary">View Customer</a>
+                  
+                  <h6 class="mt-4">Order Information</h6>
+                  <p><strong>Order ID:</strong> <%= transaction.order._id %></p>
+                  <p><strong>Order Status:</strong> 
+                    <% if (transaction.order.status === 'pending') { %>
+                      <span class="badge bg-warning">Pending</span>
+                    <% } else if (transaction.order.status === 'processing') { %>
+                      <span class="badge bg-primary">Processing</span>
+                    <% } else if (transaction.order.status === 'shipped') { %>
+                      <span class="badge bg-info">Shipped</span>
+                    <% } else if (transaction.order.status === 'delivered') { %>
+                      <span class="badge bg-success">Delivered</span>
+                    <% } else if (transaction.order.status === 'cancelled') { %>
+                      <span class="badge bg-danger">Cancelled</span>
+                    <% } %>
+                  </p>
+                  <a href="/admin/orders/<%= transaction.order._id %>" class="btn btn-sm btn-outline-primary">View Order</a>
+                </div>
+              </div>
+              
+              <% if (transaction.notes) { %>
+                <div class="mb-4">
+                  <h6>Notes</h6>
+                  <p><%= transaction.notes %></p>
+                </div>
+              <% } %>
+              
+              <% if (paymentDetails) { %>
+                <div class="mb-4">
+                  <h6>Payment Gateway Details</h6>
+                  <div class="table-responsive">
+                    <table class="table table-sm table-bordered">
+                      <tbody>
+                        <tr>
+                          <th>Method</th>
+                          <td><%= paymentDetails.method || 'N/A' %></td>
+                        </tr>
+                        <tr>
+                          <th>Bank</th>
+                          <td><%= paymentDetails.bank || 'N/A' %></td>
+                        </tr>
+                        <tr>
+                          <th>Card Network</th>
+                          <td><%= paymentDetails.card ? paymentDetails.card.network : 'N/A' %></td>
+                        </tr>
+                        <tr>
+                          <th>Card Type</th>
+                          <td><%= paymentDetails.card ? paymentDetails.card.type : 'N/A' %></td>
+                        </tr>
+                        <tr>
+                          <th>International</th>
+                          <td><%= paymentDetails.international ? 'Yes' : 'No' %></td>
+                        </tr>
+                        <tr>
+                          <th>Fee</th>
+                          <td>₹<%= paymentDetails.fee ? (paymentDetails.fee / 100).toFixed(2) : '0.00' %></td>
+                        </tr>
+                        <tr>
+                          <th>Tax</th>
+                          <td>₹<%= paymentDetails.tax ? (paymentDetails.tax / 100).toFixed(2) : '0.00' %></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              <% } %>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-4">
+          <% if (transaction.status === 'captured' && transaction.refundStatus !== 'full') { %>
+            <div class="card admin-card mb-4">
+              <div class="card-header bg-gradient-primary text-white">
+                <h5 class="mb-0">Process Refund</h5>
+              </div>
+              <div class="card-body">
+                <form action="/admin/payments/<%= transaction._id %>/refund" method="POST">
+                  <div class="mb-3">
+                    <label for="amount" class="form-label">Refund Amount (₹)</label>
+                    <input type="number" class="form-control" id="amount" name="amount" 
+                      max="<%= transaction.refundStatus === 'partial' ? transaction.amount - transaction.refundAmount : transaction.amount %>" 
+                      step="0.01" 
+                      value="<%= transaction.refundStatus === 'partial' ? transaction.amount - transaction.refundAmount : transaction.amount %>">
+                    <small class="text-muted">Leave blank for full refund</small>
+                  </div>
+                  <div class="mb-3">
+                    <label for="notes" class="form-label">Refund Reason</label>
+                    <textarea class="form-control" id="notes" name="notes" rows="3"></textarea>
+                  </div>
+                  <div class="d-grid">
+                    <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure you want to process this refund?')">
+                      Process Refund
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          <% } %>
+          
+          <div class="card admin-card">
+            <div class="card-header bg-gradient-primary text-white">
+              <h5 class="mb-0">Actions</h5>
+            </div>
+            <div class="card-body">
+              <div class="d-grid gap-2">
+                <a href="/admin/orders/<%= transaction.order._id %>" class="btn btn-primary">
+                  <i class="fas fa-shopping-cart me-2"></i> View Order
+                </a>
+                <a href="/admin/users/<%= transaction.user._id %>" class="btn btn-info">
+                  <i class="fas fa-user me-2"></i> View Customer
+                </a>
+                <a href="#" class="btn btn-secondary" onclick="window.print()">
+                  <i class="fas fa-print me-2"></i> Print Details
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

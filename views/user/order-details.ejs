@@ -1,0 +1,148 @@
+<%- include('../partials/header') %>
+
+<div class="container my-5">
+  <div class="row">
+    <div class="col-md-3">
+      <div class="card card-glass mb-4">
+        <div class="card-body">
+          <div class="text-center mb-3">
+            <i class="fas fa-user-circle fa-5x text-primary"></i>
+          </div>
+          <h5 class="text-center mb-3"><%= user.name %></h5>
+          <div class="list-group">
+            <a href="/profile" class="list-group-item list-group-item-action">
+              <i class="fas fa-user me-2"></i> My Profile
+            </a>
+            <a href="/orders" class="list-group-item list-group-item-action">
+              <i class="fas fa-shopping-bag me-2"></i> My Orders
+            </a>
+            <a href="/wishlist" class="list-group-item list-group-item-action">
+              <i class="fas fa-heart me-2"></i> My Wishlist
+            </a>
+            <a href="/cart" class="list-group-item list-group-item-action">
+              <i class="fas fa-shopping-cart me-2"></i> My Cart
+            </a>
+            <% if (user.role === 'admin') { %>
+              <a href="/admin/dashboard" class="list-group-item list-group-item-action">
+                <i class="fas fa-tachometer-alt me-2"></i> Admin Dashboard
+              </a>
+            <% } %>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-9">
+      <div class="card card-glass mb-4">
+        <div class="card-header bg-gradient-primary text-white">
+          <div class="d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Order Details</h5>
+            <a href="/orders" class="btn btn-sm btn-light">
+              <i class="fas fa-arrow-left me-1"></i> Back to Orders
+            </a>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="row mb-4">
+            <div class="col-md-6">
+              <h6>Order Information</h6>
+              <p><strong>Order ID:</strong> <%= order._id %></p>
+              <p><strong>Date:</strong> <%= new Date(order.createdAt).toLocaleString() %></p>
+              <p>
+                <strong>Status:</strong>
+                <% if (order.status === 'pending') { %>
+                  <span class="badge bg-warning">Pending</span>
+                <% } else if (order.status === 'processing') { %>
+                  <span class="badge bg-primary">Processing</span>
+                <% } else if (order.status === 'shipped') { %>
+                  <span class="badge bg-info">Shipped</span>
+                <% } else if (order.status === 'delivered') { %>
+                  <span class="badge bg-success">Delivered</span>
+                <% } else if (order.status === 'cancelled') { %>
+                  <span class="badge bg-danger">Cancelled</span>
+                <% } %>
+              </p>
+              <p>
+                <strong>Payment:</strong>
+                <% if (order.isPaid) { %>
+                  <span class="badge bg-success">Paid on <%= new Date(order.paidAt).toLocaleString() %></span>
+                <% } else { %>
+                  <span class="badge bg-danger">Not Paid</span>
+                <% } %>
+              </p>
+              <p><strong>Payment Method:</strong> <%= order.paymentMethod === 'razorpay' ? 'Online Payment' : 'Cash on Delivery' %></p>
+              <% if (order.paymentMethod === 'razorpay' && order.isPaid) { %>
+                <p><strong>Transaction ID:</strong> <%= order.paymentResult.razorpay_payment_id %></p>
+              <% } %>
+            </div>
+            <div class="col-md-6">
+              <h6>Shipping Information</h6>
+              <p><strong>Name:</strong> <%= user.name %></p>
+              <p><strong>Address:</strong> <%= order.shippingAddress.address %></p>
+              <p><strong>City:</strong> <%= order.shippingAddress.city %></p>
+              <p><strong>State:</strong> <%= order.shippingAddress.state %></p>
+              <p><strong>Postal Code:</strong> <%= order.shippingAddress.postalCode %></p>
+              <p><strong>Country:</strong> <%= order.shippingAddress.country %></p>
+            </div>
+          </div>
+
+          <h6>Order Items</h6>
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Image</th>
+                  <th>Product</th>
+                  <th>Price</th>
+                  <th>Quantity</th>
+                  <th>Total</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% order.orderItems.forEach(item => { %>
+                  <tr>
+                    <td>
+                      <img src="<%= item.image %>" alt="<%= item.name %>" width="50" height="50" class="rounded">
+                    </td>
+                    <td><%= item.name %></td>
+                    <td>₹<%= item.price.toFixed(2) %></td>
+                    <td><%= item.quantity %></td>
+                    <td>₹<%= (item.price * item.quantity).toFixed(2) %></td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="row mt-4">
+            <div class="col-md-6 ms-auto">
+              <div class="card">
+                <div class="card-body">
+                  <h6 class="mb-3">Order Summary</h6>
+                  <div class="d-flex justify-content-between mb-2">
+                    <span>Items:</span>
+                    <span>₹<%= order.itemsPrice.toFixed(2) %></span>
+                  </div>
+                  <div class="d-flex justify-content-between mb-2">
+                    <span>Shipping:</span>
+                    <span>₹<%= order.shippingPrice.toFixed(2) %></span>
+                  </div>
+                  <div class="d-flex justify-content-between mb-2">
+                    <span>Tax:</span>
+                    <span>₹<%= order.taxPrice.toFixed(2) %></span>
+                  </div>
+                  <hr>
+                  <div class="d-flex justify-content-between fw-bold">
+                    <span>Total:</span>
+                    <span>₹<%= order.totalPrice.toFixed(2) %></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

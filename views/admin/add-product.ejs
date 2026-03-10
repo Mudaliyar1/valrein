@@ -1,0 +1,300 @@
+<%- include('../partials/header') %>
+
+<div class="container-fluid">
+  <!-- Mobile Navbar -->
+  <div class="d-md-none bg-gradient-primary text-white p-3 mb-3">
+    <div class="d-flex justify-content-between align-items-center">
+      <h4 class="mb-0">Admin Dashboard</h4>
+      <button class="btn text-white" id="sidebarToggle">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="row">
+    <!-- Sidebar -->
+    <div class="col-md-3 col-lg-2 p-0 d-none d-md-block sidebar-container">
+      <%- include('../partials/admin-sidebar') %>
+    </div>
+
+    <!-- Overlay for mobile -->
+    <div class="sidebar-overlay d-md-none" id="sidebarOverlay"></div>
+
+    <!-- Main Content -->
+    <div class="col-md-9 col-lg-10 admin-content">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Add Product</h2>
+        <a href="/admin/products" class="btn btn-outline-primary">
+          <i class="fas fa-arrow-left"></i> Back to Products
+        </a>
+      </div>
+
+      <div class="card admin-card">
+        <div class="card-body">
+          <form action="/admin/products/add" method="POST" enctype="multipart/form-data">
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label for="name" class="form-label">Product Name</label>
+                <input type="text" class="form-control" id="name" name="name" required>
+              </div>
+              <div class="col-md-6">
+                <label for="price" class="form-label">Price (₹)</label>
+                <input type="number" class="form-control" id="price" name="price" min="0" step="0.01" required>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label for="category" class="form-label">Category</label>
+                <select class="form-select" id="category" name="category" required>
+                  <option value="">Select Category</option>
+                  <% if (categories && categories.length > 0) { %>
+                    <% categories.forEach(category => { %>
+                      <option value="<%= category._id %>"><%= category.name %></option>
+                    <% }) %>
+                  <% } %>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label for="stock" class="form-label">Stock</label>
+                <input type="number" class="form-control" id="stock" name="stock" min="0" required>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="description" class="form-label">Description</label>
+              <textarea class="form-control" id="description" name="description" rows="5" required></textarea>
+            </div>
+
+            <div class="mb-3">
+              <label for="paymentMethod" class="form-label">Payment Method</label>
+              <select class="form-select" id="paymentMethod" name="paymentMethod" required>
+                <option value="both">Both (Cash & Online)</option>
+                <option value="cash">Cash Only</option>
+                <option value="online">Online Only</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label for="images" class="form-label">Product Images</label>
+              <input type="file" class="form-control" id="images" name="images" accept="image/*" multiple required>
+              <small class="text-muted">You can select multiple images. First image will be the main product image.</small>
+            </div>
+
+            <!-- Product Variants -->
+            <div class="mb-3">
+              <div class="form-check mb-2">
+                <input class="form-check-input" type="checkbox" id="hasVariants" name="hasVariants">
+                <label class="form-check-label" for="hasVariants">
+                  This product has variants (size, color, etc.)
+                </label>
+              </div>
+
+              <div id="variantsContainer" class="mt-3" style="display: none;">
+                <div class="card card-body mb-3">
+                  <h6>Product Variants</h6>
+                  <p class="text-muted small">Add variant types (e.g., Size, Color) and their options</p>
+
+                  <div id="variantTypes">
+                    <!-- Variant type template -->
+                    <div class="variant-type mb-3 border-bottom pb-3">
+                      <div class="row mb-2">
+                        <div class="col-md-6">
+                          <label class="form-label">Variant Type Name</label>
+                          <input type="text" class="form-control variant-type-name" placeholder="e.g., Size, Color" name="variantTypes[0][name]">
+                        </div>
+                        <div class="col-md-6 d-flex align-items-end">
+                          <button type="button" class="btn btn-sm btn-outline-danger remove-variant-type">Remove Type</button>
+                        </div>
+                      </div>
+
+                      <div class="variant-options">
+                        <!-- Variant option template -->
+                        <div class="variant-option row mb-2">
+                          <div class="col-md-4">
+                            <label class="form-label">Option Name</label>
+                            <input type="text" class="form-control" placeholder="e.g., Small, Red" name="variantTypes[0][options][0][name]">
+                          </div>
+                          <div class="col-md-3">
+                            <label class="form-label">Additional Price</label>
+                            <input type="number" class="form-control" placeholder="0" name="variantTypes[0][options][0][price]" min="0" step="0.01">
+                          </div>
+                          <div class="col-md-3">
+                            <label class="form-label">Stock</label>
+                            <input type="number" class="form-control" placeholder="0" name="variantTypes[0][options][0][stock]" min="0">
+                          </div>
+                          <div class="col-md-2 d-flex align-items-end">
+                            <button type="button" class="btn btn-sm btn-outline-danger remove-variant-option">Remove</button>
+                          </div>
+                        </div>
+                      </div>
+
+                      <button type="button" class="btn btn-sm btn-outline-primary add-variant-option mt-2">Add Option</button>
+                    </div>
+                  </div>
+
+                  <button type="button" class="btn btn-outline-primary add-variant-type">Add Variant Type</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-3 form-check">
+              <input type="checkbox" class="form-check-input" id="featured" name="featured">
+              <label class="form-check-label" for="featured">Featured Product</label>
+            </div>
+
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+              <button type="reset" class="btn btn-outline-secondary">Reset</button>
+              <button type="submit" class="btn btn-gradient">Add Product</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Toggle variants container
+    const hasVariantsCheckbox = document.getElementById('hasVariants');
+    const variantsContainer = document.getElementById('variantsContainer');
+
+    hasVariantsCheckbox.addEventListener('change', function() {
+      variantsContainer.style.display = this.checked ? 'block' : 'none';
+    });
+
+    // Add variant type
+    const addVariantTypeBtn = document.querySelector('.add-variant-type');
+    const variantTypesContainer = document.getElementById('variantTypes');
+
+    addVariantTypeBtn.addEventListener('click', function() {
+      const variantTypes = document.querySelectorAll('.variant-type');
+      const newIndex = variantTypes.length;
+
+      const variantTypeTemplate = document.querySelector('.variant-type').cloneNode(true);
+
+      // Update indices in name attributes
+      const inputs = variantTypeTemplate.querySelectorAll('input');
+      inputs.forEach(input => {
+        if (input.name) {
+          input.name = input.name.replace(/\[\d+\]/, `[${newIndex}]`);
+          input.value = '';
+        }
+      });
+
+      // Clear variant options except the first one
+      const variantOptions = variantTypeTemplate.querySelectorAll('.variant-option');
+      for (let i = 1; i < variantOptions.length; i++) {
+        variantOptions[i].remove();
+      }
+
+      // Update the first option's index
+      const optionInputs = variantTypeTemplate.querySelectorAll('.variant-option input');
+      optionInputs.forEach(input => {
+        if (input.name) {
+          input.name = input.name.replace(/\[\d+\]\[options\]\[\d+\]/, `[${newIndex}][options][0]`);
+          input.value = '';
+        }
+      });
+
+      variantTypesContainer.appendChild(variantTypeTemplate);
+      setupEventListeners();
+    });
+
+    // Setup event listeners for dynamic elements
+    function setupEventListeners() {
+      // Remove variant type
+      document.querySelectorAll('.remove-variant-type').forEach(button => {
+        button.onclick = function() {
+          if (document.querySelectorAll('.variant-type').length > 1) {
+            this.closest('.variant-type').remove();
+            updateIndices();
+          } else {
+            alert('You must have at least one variant type');
+          }
+        };
+      });
+
+      // Add variant option
+      document.querySelectorAll('.add-variant-option').forEach(button => {
+        button.onclick = function() {
+          const variantType = this.closest('.variant-type');
+          const variantOptions = variantType.querySelectorAll('.variant-option');
+          const typeIndex = Array.from(document.querySelectorAll('.variant-type')).indexOf(variantType);
+          const optionIndex = variantOptions.length;
+
+          const optionTemplate = variantOptions[0].cloneNode(true);
+
+          // Update indices in name attributes
+          const inputs = optionTemplate.querySelectorAll('input');
+          inputs.forEach(input => {
+            if (input.name) {
+              input.name = input.name.replace(/\[\d+\]\[options\]\[\d+\]/, `[${typeIndex}][options][${optionIndex}]`);
+              input.value = '';
+            }
+          });
+
+          variantType.querySelector('.variant-options').appendChild(optionTemplate);
+          setupOptionRemoval();
+        };
+      });
+
+      setupOptionRemoval();
+    }
+
+    // Setup removal for variant options
+    function setupOptionRemoval() {
+      document.querySelectorAll('.remove-variant-option').forEach(button => {
+        button.onclick = function() {
+          const variantType = this.closest('.variant-type');
+          const variantOptions = variantType.querySelectorAll('.variant-option');
+
+          if (variantOptions.length > 1) {
+            this.closest('.variant-option').remove();
+            updateOptionIndices(variantType);
+          } else {
+            alert('You must have at least one option per variant type');
+          }
+        };
+      });
+    }
+
+    // Update indices after removing a variant type
+    function updateIndices() {
+      const variantTypes = document.querySelectorAll('.variant-type');
+
+      variantTypes.forEach((type, typeIndex) => {
+        // Update type name
+        const typeNameInput = type.querySelector('.variant-type-name');
+        typeNameInput.name = typeNameInput.name.replace(/\[\d+\]/, `[${typeIndex}]`);
+
+        // Update options
+        updateOptionIndices(type, typeIndex);
+      });
+    }
+
+    // Update option indices for a variant type
+    function updateOptionIndices(variantType, typeIndex) {
+      if (typeIndex === undefined) {
+        typeIndex = Array.from(document.querySelectorAll('.variant-type')).indexOf(variantType);
+      }
+
+      const options = variantType.querySelectorAll('.variant-option');
+
+      options.forEach((option, optionIndex) => {
+        const inputs = option.querySelectorAll('input');
+        inputs.forEach(input => {
+          if (input.name) {
+            input.name = input.name.replace(/\[\d+\]\[options\]\[\d+\]/, `[${typeIndex}][options][${optionIndex}]`);
+          }
+        });
+      });
+    }
+
+    // Initial setup
+    setupEventListeners();
+  });
+</script>

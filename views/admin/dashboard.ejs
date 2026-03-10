@@ -1,0 +1,206 @@
+<%- include('../partials/header') %>
+
+<div class="container-fluid">
+  <!-- Mobile Navbar -->
+  <div class="d-md-none bg-gradient-primary text-white p-3 mb-3">
+    <div class="d-flex justify-content-between align-items-center">
+      <h4 class="mb-0">Admin Dashboard</h4>
+      <button class="btn text-white" id="sidebarToggle">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="row">
+    <!-- Sidebar -->
+    <div class="col-md-3 col-lg-2 p-0 d-none d-md-block sidebar-container">
+      <%- include('../partials/admin-sidebar') %>
+    </div>
+
+    <!-- Overlay for mobile -->
+    <div class="sidebar-overlay d-md-none" id="sidebarOverlay"></div>
+
+    <!-- Main Content -->
+    <div class="col-md-9 col-lg-10 admin-content">
+      <h2 class="mb-4">Dashboard Overview</h2>
+
+      <!-- Stats Cards -->
+      <div class="row">
+        <div class="col-md-3 mb-4">
+          <div class="card bg-gradient-primary text-white">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <h6 class="card-title">Total Products</h6>
+                  <h3 class="mb-0"><%= productCount %></h3>
+                </div>
+                <i class="fas fa-box fa-2x"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 mb-4">
+          <div class="card bg-gradient-success text-white">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <h6 class="card-title">Total Orders</h6>
+                  <h3 class="mb-0"><%= orderCount %></h3>
+                </div>
+                <i class="fas fa-shopping-cart fa-2x"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 mb-4">
+          <div class="card bg-gradient-dark text-white">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <h6 class="card-title">Total Users</h6>
+                  <h3 class="mb-0"><%= userCount %></h3>
+                </div>
+                <i class="fas fa-users fa-2x"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 mb-4">
+          <div class="card bg-gradient-danger text-white">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <h6 class="card-title">Total Revenue</h6>
+                  <h3 class="mb-0">₹<%= totalRevenue.toFixed(2) %></h3>
+                </div>
+                <i class="fas fa-rupee-sign fa-2x"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order Status -->
+      <div class="row mb-4">
+        <div class="col-md-12">
+          <div class="card admin-card">
+            <div class="card-header">
+              <h5 class="mb-0">Order Status</h5>
+            </div>
+            <div class="card-body">
+              <div class="row">
+                <div class="col-md-2 text-center">
+                  <div class="mb-2">
+                    <i class="fas fa-clock fa-2x text-warning"></i>
+                  </div>
+                  <h5><%= pendingOrders %></h5>
+                  <p>Pending</p>
+                </div>
+                <div class="col-md-2 text-center">
+                  <div class="mb-2">
+                    <i class="fas fa-cog fa-2x text-primary"></i>
+                  </div>
+                  <h5><%= processingOrders %></h5>
+                  <p>Processing</p>
+                </div>
+                <div class="col-md-2 text-center">
+                  <div class="mb-2">
+                    <i class="fas fa-truck fa-2x text-info"></i>
+                  </div>
+                  <h5><%= shippedOrders %></h5>
+                  <p>Shipped</p>
+                </div>
+                <div class="col-md-2 text-center">
+                  <div class="mb-2">
+                    <i class="fas fa-check-circle fa-2x text-success"></i>
+                  </div>
+                  <h5><%= deliveredOrders %></h5>
+                  <p>Delivered</p>
+                </div>
+                <div class="col-md-2 text-center">
+                  <div class="mb-2">
+                    <i class="fas fa-times-circle fa-2x text-danger"></i>
+                  </div>
+                  <h5><%= cancelledOrders %></h5>
+                  <p>Cancelled</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Orders -->
+      <div class="row">
+        <div class="col-md-12">
+          <div class="card admin-card">
+            <div class="card-header">
+              <h5 class="mb-0">Recent Orders</h5>
+            </div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table class="table table-hover">
+                  <thead>
+                    <tr>
+                      <th>Order ID</th>
+                      <th>Customer</th>
+                      <th>Date</th>
+                      <th>Total</th>
+                      <th>Status</th>
+                      <th>Payment</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <% if (recentOrders && recentOrders.length > 0) { %>
+                      <% recentOrders.forEach(order => { %>
+                        <tr>
+                          <td><%= order._id %></td>
+                          <td><%= order.user.name %></td>
+                          <td><%= new Date(order.createdAt).toLocaleDateString() %></td>
+                          <td>₹<%= order.totalPrice.toFixed(2) %></td>
+                          <td>
+                            <% if (order.status === 'pending') { %>
+                              <span class="badge bg-warning">Pending</span>
+                            <% } else if (order.status === 'processing') { %>
+                              <span class="badge bg-primary">Processing</span>
+                            <% } else if (order.status === 'shipped') { %>
+                              <span class="badge bg-info">Shipped</span>
+                            <% } else if (order.status === 'delivered') { %>
+                              <span class="badge bg-success">Delivered</span>
+                            <% } else if (order.status === 'cancelled') { %>
+                              <span class="badge bg-danger">Cancelled</span>
+                            <% } %>
+                          </td>
+                          <td>
+                            <% if (order.isPaid) { %>
+                              <span class="badge bg-success">Paid</span>
+                            <% } else { %>
+                              <span class="badge bg-danger">Unpaid</span>
+                            <% } %>
+                          </td>
+                          <td>
+                            <a href="/admin/orders/<%= order._id %>" class="btn btn-sm btn-primary">View</a>
+                          </td>
+                        </tr>
+                      <% }) %>
+                    <% } else { %>
+                      <tr>
+                        <td colspan="7" class="text-center">No recent orders</td>
+                      </tr>
+                    <% } %>
+                  </tbody>
+                </table>
+              </div>
+              <div class="text-end mt-3">
+                <a href="/admin/orders" class="btn btn-primary">View All Orders</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

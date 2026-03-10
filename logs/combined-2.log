@@ -1,0 +1,171 @@
+D:\valrein\app.js:186
+});
+^
+
+SyntaxError: Unexpected token '}'
+    at wrapSafe (node:internal/modules/cjs/loader:1692:18)
+    at Module._compile (node:internal/modules/cjs/loader:1735:20)
+    at Object..js (node:internal/modules/cjs/loader:1893:10)
+    at Module.load (node:internal/modules/cjs/loader:1481:32)
+    at Module._load (node:internal/modules/cjs/loader:1300:12)
+    at D:\valrein\node_modules\pm2\lib\ProcessContainer.js:292:27
+    at wrapper (D:\valrein\node_modules\async\internal\once.js:12:16)
+    at next (D:\valrein\node_modules\async\waterfall.js:96:20)
+    at D:\valrein\node_modules\async\internal\onlyOnce.js:12:16
+    at WriteStream.<anonymous> (D:\valrein\node_modules\pm2\lib\Utility.js:186:13)
+D:\valrein\app.js:186
+});
+^
+
+SyntaxError: Unexpected token '}'
+    at wrapSafe (node:internal/modules/cjs/loader:1692:18)
+    at Module._compile (node:internal/modules/cjs/loader:1735:20)
+    at Object..js (node:internal/modules/cjs/loader:1893:10)
+    at Module.load (node:internal/modules/cjs/loader:1481:32)
+    at Module._load (node:internal/modules/cjs/loader:1300:12)
+    at D:\valrein\node_modules\pm2\lib\ProcessContainer.js:292:27
+    at wrapper (D:\valrein\node_modules\async\internal\once.js:12:16)
+    at next (D:\valrein\node_modules\async\waterfall.js:96:20)
+    at D:\valrein\node_modules\async\internal\onlyOnce.js:12:16
+    at WriteStream.<anonymous> (D:\valrein\node_modules\pm2\lib\Utility.js:186:13)
+D:\valrein\app.js:186
+});
+^
+
+SyntaxError: Unexpected token '}'
+    at wrapSafe (node:internal/modules/cjs/loader:1692:18)
+    at Module._compile (node:internal/modules/cjs/loader:1735:20)
+    at Object..js (node:internal/modules/cjs/loader:1893:10)
+    at Module.load (node:internal/modules/cjs/loader:1481:32)
+    at Module._load (node:internal/modules/cjs/loader:1300:12)
+    at D:\valrein\node_modules\pm2\lib\ProcessContainer.js:292:27
+    at wrapper (D:\valrein\node_modules\async\internal\once.js:12:16)
+    at next (D:\valrein\node_modules\async\waterfall.js:96:20)
+    at D:\valrein\node_modules\async\internal\onlyOnce.js:12:16
+    at WriteStream.<anonymous> (D:\valrein\node_modules\pm2\lib\Utility.js:186:13)
+D:\valrein\app.js:186
+});
+^
+
+SyntaxError: Unexpected token '}'
+    at wrapSafe (node:internal/modules/cjs/loader:1692:18)
+    at Module._compile (node:internal/modules/cjs/loader:1735:20)
+    at Object..js (node:internal/modules/cjs/loader:1893:10)
+    at Module.load (node:internal/modules/cjs/loader:1481:32)
+    at Module._load (node:internal/modules/cjs/loader:1300:12)
+    at D:\valrein\node_modules\pm2\lib\ProcessContainer.js:292:27
+    at wrapper (D:\valrein\node_modules\async\internal\once.js:12:16)
+    at next (D:\valrein\node_modules\async\waterfall.js:96:20)
+    at D:\valrein\node_modules\async\internal\onlyOnce.js:12:16
+    at WriteStream.<anonymous> (D:\valrein\node_modules\pm2\lib\Utility.js:186:13)
+D:\valrein\app.js:186
+});
+^
+
+SyntaxError: Unexpected token '}'
+    at wrapSafe (node:internal/modules/cjs/loader:1692:18)
+    at Module._compile (node:internal/modules/cjs/loader:1735:20)
+    at Object..js (node:internal/modules/cjs/loader:1893:10)
+    at Module.load (node:internal/modules/cjs/loader:1481:32)
+    at Module._load (node:internal/modules/cjs/loader:1300:12)
+    at D:\valrein\node_modules\pm2\lib\ProcessContainer.js:292:27
+    at wrapper (D:\valrein\node_modules\async\internal\once.js:12:16)
+    at next (D:\valrein\node_modules\async\waterfall.js:96:20)
+    at D:\valrein\node_modules\async\internal\onlyOnce.js:12:16
+    at WriteStream.<anonymous> (D:\valrein\node_modules\pm2\lib\Utility.js:186:13)
+D:\valrein\app.js:186
+});
+^
+
+SyntaxError: Unexpected token '}'
+    at wrapSafe (node:internal/modules/cjs/loader:1692:18)
+    at Module._compile (node:internal/modules/cjs/loader:1735:20)
+    at Object..js (node:internal/modules/cjs/loader:1893:10)
+    at Module.load (node:internal/modules/cjs/loader:1481:32)
+    at Module._load (node:internal/modules/cjs/loader:1300:12)
+    at D:\valrein\node_modules\pm2\lib\ProcessContainer.js:292:27
+    at wrapper (D:\valrein\node_modules\async\internal\once.js:12:16)
+    at next (D:\valrein\node_modules\async\waterfall.js:96:20)
+    at D:\valrein\node_modules\async\internal\onlyOnce.js:12:16
+    at WriteStream.<anonymous> (D:\valrein\node_modules\pm2\lib\Utility.js:186:13)
+D:\valrein\app.js:186
+});
+^
+
+SyntaxError: Unexpected token '}'
+    at wrapSafe (node:internal/modules/cjs/loader:1692:18)
+    at Module._compile (node:internal/modules/cjs/loader:1735:20)
+    at Object..js (node:internal/modules/cjs/loader:1893:10)
+    at Module.load (node:internal/modules/cjs/loader:1481:32)
+    at Module._load (node:internal/modules/cjs/loader:1300:12)
+    at D:\valrein\node_modules\pm2\lib\ProcessContainer.js:292:27
+    at wrapper (D:\valrein\node_modules\async\internal\once.js:12:16)
+    at next (D:\valrein\node_modules\async\waterfall.js:96:20)
+    at D:\valrein\node_modules\async\internal\onlyOnce.js:12:16
+    at WriteStream.<anonymous> (D:\valrein\node_modules\pm2\lib\Utility.js:186:13)
+D:\valrein\app.js:186
+});
+^
+
+SyntaxError: Unexpected token '}'
+    at wrapSafe (node:internal/modules/cjs/loader:1692:18)
+    at Module._compile (node:internal/modules/cjs/loader:1735:20)
+    at Object..js (node:internal/modules/cjs/loader:1893:10)
+    at Module.load (node:internal/modules/cjs/loader:1481:32)
+    at Module._load (node:internal/modules/cjs/loader:1300:12)
+    at D:\valrein\node_modules\pm2\lib\ProcessContainer.js:292:27
+    at wrapper (D:\valrein\node_modules\async\internal\once.js:12:16)
+    at next (D:\valrein\node_modules\async\waterfall.js:96:20)
+    at D:\valrein\node_modules\async\internal\onlyOnce.js:12:16
+    at WriteStream.<anonymous> (D:\valrein\node_modules\pm2\lib\Utility.js:186:13)
+D:\valrein\app.js:186
+});
+^
+
+SyntaxError: Unexpected token '}'
+    at wrapSafe (node:internal/modules/cjs/loader:1692:18)
+    at Module._compile (node:internal/modules/cjs/loader:1735:20)
+    at Object..js (node:internal/modules/cjs/loader:1893:10)
+    at Module.load (node:internal/modules/cjs/loader:1481:32)
+    at Module._load (node:internal/modules/cjs/loader:1300:12)
+    at D:\valrein\node_modules\pm2\lib\ProcessContainer.js:292:27
+    at wrapper (D:\valrein\node_modules\async\internal\once.js:12:16)
+    at next (D:\valrein\node_modules\async\waterfall.js:96:20)
+    at D:\valrein\node_modules\async\internal\onlyOnce.js:12:16
+    at WriteStream.<anonymous> (D:\valrein\node_modules\pm2\lib\Utility.js:186:13)
+D:\valrein\app.js:186
+});
+^
+
+SyntaxError: Unexpected token '}'
+    at wrapSafe (node:internal/modules/cjs/loader:1692:18)
+    at Module._compile (node:internal/modules/cjs/loader:1735:20)
+    at Object..js (node:internal/modules/cjs/loader:1893:10)
+    at Module.load (node:internal/modules/cjs/loader:1481:32)
+    at Module._load (node:internal/modules/cjs/loader:1300:12)
+    at D:\valrein\node_modules\pm2\lib\ProcessContainer.js:292:27
+    at wrapper (D:\valrein\node_modules\async\internal\once.js:12:16)
+    at next (D:\valrein\node_modules\async\waterfall.js:96:20)
+    at D:\valrein\node_modules\async\internal\onlyOnce.js:12:16
+    at WriteStream.<anonymous> (D:\valrein\node_modules\pm2\lib\Utility.js:186:13)
+✅ Environment variables validated
+🔄 Attempting MongoDB connection...
+📍 URI: mongodb+srv://valreins:****@valrein.ykiagiv.mongodb.net/valrein?retryWrites=true&w=majority&serverSelectionTimeoutMS=5000
+Review model not found, skipping review deletion
+✅ Server running on port 3000 [production]
+✅ MongoDB Connected: ac-0lp8ckd-shard-00-01.ykiagiv.mongodb.net
+📊 Database: valrein
+✅ Environment variables validated
+🔄 Attempting MongoDB connection...
+📍 URI: mongodb+srv://valreins:****@valrein.ykiagiv.mongodb.net/valrein?retryWrites=true&w=majority&serverSelectionTimeoutMS=5000
+Review model not found, skipping review deletion
+✅ Server running on port 3000 [production]
+✅ MongoDB Connected: ac-0lp8ckd-shard-00-01.ykiagiv.mongodb.net
+📊 Database: valrein
+✅ Environment variables validated
+🔄 Attempting MongoDB connection...
+📍 URI: mongodb+srv://valreins:****@valrein.ykiagiv.mongodb.net/valrein?retryWrites=true&w=majority&serverSelectionTimeoutMS=5000
+Review model not found, skipping review deletion
+✅ Server running on port 3000 [production]
+✅ MongoDB Connected: ac-0lp8ckd-shard-00-01.ykiagiv.mongodb.net
+📊 Database: valrein
